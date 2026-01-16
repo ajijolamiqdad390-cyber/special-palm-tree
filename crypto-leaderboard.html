@@ -1,0 +1,2226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Model Rankings (1 year) | GoldBloom</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600&display=swap" rel="stylesheet">
+
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+  integrity="sha512-ED+XX0chVz2j2oB4g3s4rt9+RJG0q+Je2n4a7Yx+r3w6DgvZjTN6R+Ch4pGgM0FIVWcT9+8lfQdqTw+CVaL3PQ=="
+  crossorigin="anonymous"
+  referrerpolicy="no-referrer"
+/>
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    
+    <style>
+
+
+        .footer-cards {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 2rem;
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            .footer-cards {
+                grid-template-columns: 1fr; /* each column takes full width */
+            }
+
+            .footer-card {
+                width: 100%;
+            }
+
+            /* Bottom footer text stack on mobile */
+            .footer-bottom {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+        }
+
+
+
+
+        #darkModeToggle {
+            position: absolute;
+            bottom: 30px;
+            color: #9ca3af;
+            display: flex;
+        }
+
+        :root {
+            --font-montserrat: 'Montserrat', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-montserrat);
+            font-weight: 300; /* Light */
+        }
+
+        #darkModeToggle:hover {
+            color: #6b7280; /* darker grey */
+        }
+
+
+        /* Dark Mode */
+        body.dark-mode {
+            background-color: #1e1e2f !important;
+            color: #e4e4e4 !important;
+        }
+
+        /* Links */
+        body.dark-mode a {
+            color: #f5f5f5 !important;
+        }
+
+        /* Topbar */
+        body.dark-mode .topbar {
+            background-color: #2a2a3d !important;
+            border-bottom-color: #3a3a4f !important;
+        }
+        body.dark-mode .cta-wrapper {
+            background-color: #2a2a3d !important;
+            border-bottom-color: #3a3a4f !important;
+        }
+        body.dark-mode .cta {
+            background-color: #2a2a3d !important;
+            border-bottom-color: #3a3a4f !important;
+        }
+
+        /* Sidebar */
+        body.dark-mode .sidebar {
+            background-color: #2a2a3d !important;
+            border-color: #3a3a4f !important;
+            color: #e4e4e4 !important;
+        }
+        body.dark-mode .sidebar-nav-link {
+            color: #e4e4e4 !important;
+        }
+        body.dark-mode .sidebar-nav-link.active {
+            background-color: #434446 !important;
+            color: #fff !important;
+        }
+        body.dark-mode .sidebar-nav-link:hover {
+            background-color: #3a3a4f !important;
+            color: #fff !important;
+        }
+        body.dark-mode .sidebar-title {
+            color: #9ca3af !important;
+        }
+
+        /* Hero Section */
+        body.dark-mode .hero-section {
+            background-color: #1e1e2f !important;
+            color: #e4e4e4 !important;
+        }
+        body.dark-mode .hero-title,
+        body.dark-mode .hero-subtitle {
+            color: #e4e4e4 !important;
+        }
+        body.dark-mode .hero-subtitles {
+            color: #e4e4e4 !important;
+        }
+
+        /* Pricing Section */
+        body.dark-mode .pricing-section {
+            background-color: #1e1e2f !important;
+        }
+        body.dark-mode .pricing-card {
+            background-color: #2a2a3d !important;
+            border-color: #3a3a4f !important;
+            color: #e4e4e4 !important;
+        }
+        body.dark-mode .pricing-card.popular {
+            border-color: #3a3a4f !important;
+        }
+        body.dark-mode .quota-badge {
+            background-color: #3a3a4f !important;
+            color: #fff !important;
+        }
+        body.dark-mode .plan-name,
+        body.dark-mode .plan-price,
+        body.dark-mode .plan-period,
+        body.dark-mode .plan-description {
+            color: #e4e4e4 !important;
+        }
+        body.dark-mode .feature-list li {
+            color: #e4e4e4 !important;
+        }
+        body.dark-mode .feature-list li i {
+            color: #c2c0c0 !important; /* keep green */
+        }
+
+        /* Buttons */
+        body.dark-mode .btn-signin {
+            background-color: transparent !important;
+            color: #a9abb1 !important;
+            border-color: #3a3a4f !important;
+        }
+        body.dark-mode .btn-signin:hover {
+            background-color: #3a3a4f !important;
+            color: #fff !important;
+        }
+        body.dark-mode .btn-get-started {
+            background-color: #3a3a4f !important;
+            color: #fff !important;
+        }
+        body.dark-mode .btn-get-started:hover {
+            background-color: #1e40af !important;
+        }
+        body.dark-mode .btn-free {
+            background-color: #3a3a4f !important;
+            color: #e4e4e4 !important;
+        }
+        body.dark-mode .btn-free:hover {
+            background-color: #4a4a5f !important;
+            color: #fff !important;
+        }
+        body.dark-mode .btn-primary {
+            background-color: #3a3a4f !important;
+            color: #fff !important;
+        }
+        body.dark-mode .btn-primary:hover {
+            background-color: #1e40af !important;
+            color: #fff !important;
+        }
+
+        /* Why Choose Section */
+        body.dark-mode .why-section {
+            background-color: #1e1e2f !important;
+            color: #e4e4e4 !important;
+        }
+
+        /* Why Choose Section */
+        body.dark-mode .footer-section {
+            background-color: #1e1e2f !important;
+            color: #e4e4e4 !important;
+        }
+        body.dark-mode .feature-card {
+            background-color: #2a2a3d !important;
+            border-color: #3a3a4f !important;
+            color: #e4e4e4 !important;
+        }
+        body.dark-mode .feature-title {
+            color: #e4e4e4 !important;
+        }
+        body.dark-mode .feature-description {
+            color: #cbd5e1 !important;
+        }
+        body.dark-mode .footer-title {
+            color: #e4e4e4 !important;
+        }
+        body.dark-mode .footer-description {
+            color: #cbd5e1 !important;
+        }
+        body.dark-mode .feature-icon {
+            background: linear-gradient(135deg, #3a3a4f, #1e40af) !important;
+        }
+        body.dark-mode .feature-icon i{
+            color: white !important;
+        }
+        
+
+        /* Footer */
+        body.dark-mode .footer-note {
+            background-color: #2a2a3d !important;
+            color: #cbd5e1 !important;
+            border-top-color: #3a3a4f !important;
+        }
+
+        :root {
+            --primary-blue: #3a3a4f;
+            --dark-blue: #8e929c;
+            --light-blue: #b8bcc2;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-400: #94a3b8;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+            --yellow-500: #f59e0b;
+            --green-500: #b4b4b4;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            color: var(--gray-800);
+            background-color: white;
+            line-height: 1.6;
+        }
+        
+        p,li{
+            font-size: large !important            
+        }
+    
+        /* Topbar Navigation */
+        .topbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 64px;
+            background-color: white;
+            border-bottom: 0px solid var(--gray-50);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+        }
+        
+        .topbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+        
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .btn-signin {
+            padding: 0.5rem 1.5rem;
+            background-color: transparent;
+            color: var(--primary-blue);
+            border: 0px solid var(--gray-50);
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-signin:hover {
+            background-color: var(--gray-50);
+            border-color: var(--gray-400);
+        }
+        
+        .btn-get-started {
+            padding: 0.5rem 1.5rem;
+            background-color: var(--primary-blue);
+            color: white;
+            border: 0px solid var(--primary-blue);
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-get-started:hover {
+            background-color: var(--dark-blue);
+        }
+        
+        /* Mobile Sidebar Toggler */
+        .sidebar-toggler {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--gray-700);
+            cursor: pointer;
+            margin-left: 1rem;
+        }
+        .sidebar-toggler2 {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--gray-700);
+            cursor: pointer;
+            margin-left: 1rem;
+        }
+        
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 240px;
+            background-color: white;
+            /* background-color: var(--gray-50); */
+            border-right: 0px solid var(--gray-50);
+            position: fixed;
+            top: 64px;
+            bottom: 0;
+            overflow-y: auto;
+            padding: 2rem 1.5rem;
+            z-index: 900;
+            transition: transform 0.3s ease;
+        }
+        
+        .sidebar-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--gray-300);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .sidebar-title:first-child {
+            margin-top: 0;
+        }
+        
+        .sidebar-nav {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 2rem;
+        }
+        
+        .sidebar-nav-link {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            color: var(--gray-700);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+        
+        .sidebar-nav-link:hover {
+            background-color: var(--gray-200);
+            color: var(--gray-900);
+        }
+        
+        .sidebar-nav-link.active {
+            background-color: var(--light-blue);
+            color: var(--primary-blue);
+        }
+        
+        .sidebar-nav-link i {
+            margin-right: 0.75rem;
+            font-size: 1.1rem;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .sidebar-footer {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 0px solid var(--gray-50);
+        }
+        
+        .sidebar-help-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--gray-700);
+            margin-bottom: 1rem;
+        }
+        
+        .sidebar-help-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .sidebar-help-link {
+            display: block;
+            padding: 0.5rem 0;
+            color: var(--gray-600);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s ease;
+        }
+        
+        .sidebar-help-link:hover {
+            color: var(--primary-blue);
+        }
+        
+        /* Main Content */
+        .main-content {
+            margin-top: 64px;
+            margin-left: 240px;
+            min-height: calc(100vh - 64px);
+            transition: margin-left 0.3s ease;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            /* background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); */
+            margin-top: 5%;
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom: 0px solid var(--gray-50);
+        }
+        
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 300;
+            margin-bottom: 1rem;
+            color: var(--gray-900);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--gray-700);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        
+        .hero-subtitles {
+            color: var(--gray-700);
+        }
+        
+        /* Pricing Section */
+        .pricing-section {
+            padding: 4rem 2rem;
+            background-color: white;
+        }
+        
+        .pricing-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            /* margin-top: 1rem; */
+        }
+        
+        @media (max-width: 1024px) {
+            .pricing-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .pricing-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .pricing-card {
+            border-radius: 12px;
+            border: 0px solid var(--gray-50);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            position: relative;
+            background-color: white;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .pricing-card.popular {
+            border: 2px solid var(--primary-blue);
+            box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.1);
+        }
+        
+        .popular-badge {
+            position: absolute;
+            top: -10px;
+            right: 6.5rem;
+            background-color: var(--yellow-500);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border-radius: 0 0 6px 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        
+        .pricing-header {
+            padding: 2rem 1.5rem 1.5rem;
+            text-align: center;
+            border-bottom: 0px solid var(--gray-50);
+        }
+        
+        .quota-badge {
+            display: inline-block;
+            background-color: var(--light-blue);
+            color: var(--primary-blue);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            /* margin-bottom: 1rem; */
+        }
+        
+        .plan-name {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 0.5rem;
+        }
+        
+        .plan-price {
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-bottom: 0.5rem;
+        }
+        
+        .plan-period {
+            color: var(--gray-600);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .plan-description {
+            color: var(--gray-600);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+        
+        .pricing-body {
+            padding: 1.5rem;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding-left: 0;
+            /* margin-bottom: 2rem; */
+        }
+        
+        .feature-list li {
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .feature-list li i {
+            margin-right: 0.75rem;
+            /* margin-top: 0.25rem; */
+            flex-shrink: 0;
+        }
+        
+        .btn-pricing {
+            display: block;
+            width: 100%;
+            padding: 0.75rem;
+            font-weight: 600;
+            border-radius: 8px;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn-free {
+            background-color: var(--gray-200);
+            color: var(--gray-800);
+            border: 0px solid var(--gray-50);
+        }
+        
+        .btn-free:hover {
+            background-color: var(--gray-300);
+            color: var(--gray-900);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-blue);
+            color: white;
+            border: 0px solid var(--primary-blue);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--dark-blue);
+            color: white;
+        }
+        
+        /* Why Choose Section */
+        .why-section {
+            /* padding: 4rem 2rem; */
+            /* background-color: var(--gray-50); */
+            border-top: 0px solid var(--gray-50);
+        }
+        
+        .footer-section {
+            padding: 4rem 2rem;
+            background-color: var(--gray-50);
+            border-top: 0px solid var(--gray-50);
+        }
+        
+        .why-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        
+        .feature-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+        
+        
+        
+
+        
+        @media (max-width: 768px) {
+            .feature-cards {
+                grid-template-columns: repeat(1, 1fr);
+            }
+        }
+        
+        .feature-card {
+            background-color: var(--gray-50);
+            border-radius: 10px;
+            padding-left: 1rem;
+            padding-right: 1rem;
+            border: 1px solid rgb(231, 230, 230);
+            transition: transform 0.3s ease;
+            padding-top: 0.9rem;
+
+            /* height: 100%; */
+        }
+        
+        .footer-card {
+            /* background-color: white; */
+            border-radius: 10px;
+            /* padding: 2rem; */
+            line-height: 2em;
+            border: 0px solid var(--gray-50);
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 12px;
+            background: white;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            
+        }
+        
+        .feature-icon i {
+            font-size: 1.5rem;
+            color: var(--gray-600);
+        }
+        
+        .feature-title {
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: gray;
+        }
+        
+        .feature-description {
+            font-weight: 650;
+            font-size: 2.5rem;
+        }
+        
+        .footer-title {
+            font-size: 1.25rem;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+            color: var(--gray-900);
+        }
+        
+        .footer-description {
+            color: var(--gray-600);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        /* Footer Note */
+        .footer-note {
+            padding: 2rem;
+            text-align: center;
+            color: var(--gray-600);
+            font-size: 0.9rem;
+            border-top: 0px solid var(--gray-50);
+            background-color: white;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 200px;
+            }
+            
+            .main-content {
+                margin-left: 200px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .topbar {
+                padding: 0 1rem;
+            }
+            
+            .sidebar-toggler {
+                display: block;
+                position: absolute;
+                right: 1rem;
+            }
+            
+            .sidebar {
+                transform: translateX(-100%);
+                top: 64px;
+                width: 280px;
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+                margin-top: 64px;
+            }
+            
+            .main-content.sidebar-active {
+                margin-left: 0;
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .plan-price {
+                font-size: 2rem;
+            }
+            
+            .pricing-section, .why-section {
+                padding: 3rem 1.5rem;
+            }
+            
+            .hero-section {
+                padding: 3rem 1.5rem;
+            }
+        }
+        
+        /* Overlay for mobile sidebar */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 64px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 899;
+        }
+        
+        .sidebar-overlay.active {
+            display: block;
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar-overlay.active {
+                display: block;
+            }
+        }
+
+        body.dark-mode {
+            background-color: #1e1e2f !important;
+            color: #e4e4e4 !important;
+        }
+        
+        body.dark-mode a { color: #f5f5f5 !important; }
+        body.dark-mode .hero-section{background-color: #1e1e2f !important; color: #e4e4e4 !important;}
+        body.dark-mode .hero-title{color: #e4e4e4 !important;}
+        body.dark-mode .hero-subtitle{background-color: #1e1e2f !important; color: #e4e4e4 !important;}
+        body.dark-mode .topbar { background-color: #2a2a3d !important; }
+        body.dark-mode .sidebar { background-color: #2a2a3d !important; border-color: #3a3a4f !important; }
+        body.dark-mode .pricing-card { background-color: #2a2a3d !important; border-color: #3a3a4f !important; }
+        body.dark-mode .btn-primary { background-color: #3a3a4f !important; color: #fff !important; }
+
+
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Language Dropdown */
+        .language-dropdown {
+            position: relative;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .lang-menu {
+            position: absolute;
+            top: 120%;
+            left: 0;
+            background: #111;
+            border-radius: 10px;
+            padding: 6px 0;
+            width: 200px;
+            list-style: none;
+            margin: 0;
+            display: none;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            z-index: 1000;
+        }
+
+        .lang-menu li {
+            padding: 10px 16px;
+            color: #ddd;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .lang-menu li:hover {
+            background: #1f1f1f;
+            color: #fff;
+        }
+
+        /* Show on hover */
+        .language-dropdown:hover .lang-menu {
+            display: block;
+        }
+
+
+
+
+
+        :root {
+    --bg: #ffffff;
+    --card: #ffffff;
+    --border: #e5e7eb;
+    --text: #111827;
+    --muted: #6b7280;
+    --green: #16a34a;
+    --orange: #f59e0b;
+}
+
+/* table */
+
+/* Desktop: default table layout */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+/* Player info */
+.player-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.player-img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.player-text h6,
+.player-text p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* Responsive for small screens */
+@media (max-width: 768px) {
+    table {
+        border: 0;
+    }
+
+    thead {
+        display: none; /* hide table header */
+    }
+
+    tbody tr {
+        display: block;
+        margin-bottom: 16px;
+        border: 1px solid #eee;
+        border-radius: 8px;
+        padding: 12px;
+    }
+
+    tbody td {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        padding: 4px 0;
+        border: 0;
+    }
+
+    tbody td::before {
+        content: attr(data-label); /* show label for each td */
+        flex: 1 0 100%;
+        font-weight: bold;
+        margin-bottom: 4px;
+    }
+
+    .player-img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .player-info {
+        flex: 1 1 100%;
+        min-width: 0;
+    }
+
+    td[data-label="Trades"],
+    td[data-label="Win Rate"],
+    td[data-label="Avg Duration"] {
+        flex: 1 1 100%;
+        margin-top: 4px;
+        text-align: left;
+    }
+}
+
+
+
+/* =========================
+   DARK MODE (Body-based)
+   ========================= */
+
+body.dark-mode {
+    background-color: #1e1e2f !important;
+    color: #e4e4e4 !important;
+}
+
+body.dark-mode a {
+    color: #f5f5f5 !important;
+}
+
+/* ===== Table ===== */
+body.dark-mode table {
+    background-color: #181827;
+    color: #e4e4e4;
+}
+
+body.dark-mode th,
+body.dark-mode td {
+    border-bottom: 1px solid #2a2a40;
+}
+
+/* Table header */
+body.dark-mode thead th {
+    color: #cfd3ff;
+}
+
+/* Table rows */
+body.dark-mode tbody tr {
+    background-color: #121221;
+}
+
+/* Mobile card layout */
+@media (max-width: 768px) {
+    body.dark-mode tbody tr {
+        background-color: #121221;
+        border: 1px solid #2a2a40;
+    }
+}
+
+/* Data labels on mobile */
+body.dark-mode tbody td::before {
+    color: #9aa0ff;
+}
+
+/* Player info */
+body.dark-mode .player-text h6 {
+    color: #ffffff;
+}
+
+body.dark-mode .player-text p {
+    color: #a1a1b3;
+}
+
+body.dark-mode .player-img {
+    border: 2px solid #2a2a40;
+}
+
+/* Optional hover */
+body.dark-mode tbody tr:hover {
+    background-color: #1b1b32;
+}
+
+
+/* table ends */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+body {
+            font-family: var(--font-montserrat);
+            font-weight: 300; /* Light */
+            background-image:
+                linear-gradient(rgba(0,0,0,0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,0,0,0.08) 1px, transparent 1px);
+            background-size: 130px 130px;
+            }
+
+.container {
+    max-width: 1200px;
+    padding: 24px;
+    margin: auto;
+}
+
+/* ===== HEADER ===== */
+h2 {
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+}
+
+/* ===== STATS ===== */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+@media (max-width: 1200px) {
+    .stats {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+.stat-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.stat-card span {
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+.stat-card h3 {
+    margin: 8px 0;
+    font-size: 1.6rem;
+}
+
+.stat-card p {
+    font-size: 0.75rem;
+    color: var(--muted);
+}
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column; /* Stack label above buttons */
+    gap: 8px;
+}
+
+.filter-group span {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--muted);
+}
+
+.filter-group .buttons {
+    display: flex;   /* Keep buttons horizontal */
+    gap: 8px;
+    overflow-x: auto;
+}
+
+.filter-btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.filter-btn.active {
+    background: #000;
+    color: #fff;
+    border-color: #000;
+}
+
+/* ===== TABLE ===== */
+.card {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.card-header {
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.card-header h3 {
+    margin: 0;
+}
+
+.card-header p {
+    font-size: 0.75rem;
+    color: var(--muted);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 0.85rem;
+}
+
+th {
+    color: var(--muted);
+    font-weight: 500;
+}
+
+tr {
+    border-bottom: 1px solid var(--border);
+}
+
+.rank {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #f3f4f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+}
+
+.win {
+    color: var(--green);
+    font-weight: 600;
+}
+
+.win.orange {
+    color: orange;
+}
+.win.green {
+    color: green;
+}
+.orange {
+    color: orange;
+}
+.green {
+    color: green;
+}
+
+/* ===== MOBILE TABLE ===== */
+@media (max-width: 768px) {
+    table, thead {
+        display: none;
+    }
+
+    .row-card {
+        padding: 16px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .row-card h4 {
+        margin: 0 0 6px;
+        font-size: 0.95rem;
+    }
+
+    .row-meta {
+        font-size: 0.75rem;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+        margin-top: 8px;
+    }
+}
+
+
+
+
+.top-performer-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #fff6e9, #fff);
+    border: 1px solid #fde3c8;
+    gap: 1rem;
+}
+
+/* LEFT */
+.tp-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.tp-badge {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: #fff;
+    border: 1px solid #fde3c8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tp-badge img {
+    width: 32px;
+    height: 32px;
+}
+
+.tp-crown {
+    position: absolute;
+    top: -10px;
+    left: -6px;
+    font-size: 14px;
+}
+
+.tp-rank {
+    position: absolute;
+    bottom: -8px;
+    right: -8px;
+    background: #f59e0b;
+    color: #fff;
+    font-size: 10px;
+    padding: 4px 6px;
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+.tp-label {
+    font-size: 0.7rem;
+    color: #f59e0b;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.tp-info h3 {
+    margin: 0.2rem 0 0;
+    font-weight: 600;
+}
+
+.tp-info p {
+    margin: 0;
+    font-size: 0.8rem;
+    color: #6b7280;
+}
+
+/* RIGHT */
+.tp-right {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.tp-rate {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #f59e0b;
+}
+
+.tp-rate span {
+    font-size: 1rem;
+}
+
+.tp-sub {
+    font-size: 0.75rem;
+    color: #6b7280;
+}
+
+.tp-action {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: #fde3c8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.tp-action i {
+    font-size: 1.2rem;
+    color: #f59e0b;
+}
+
+/* ============================= */
+/* Responsive */
+/* ============================= */
+@media (max-width: 768px) {
+    .top-performer-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .tp-right {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <!-- Topbar Navigation -->
+        <header class="topbar">
+            <a href="/" class="topbar-brand">Goldbloom</a>
+            
+
+
+            <div class="topbar-actions">
+
+                <!-- Existing Buttons -->
+                <a href="#" class="d-none d-md-block btn-signin">Sign In</a>
+                <a href="#" class="d-none d-md-block btn-get-started">Sign Up</a>
+
+
+
+                <!-- Language Dropdown -->
+                <div class="language-dropdown">
+                    <button class="btn-signin">
+                        English
+                        <span class="chevron">▾</span>
+                    </button>
+                    <ul class="lang-menu">
+                        <li>English</li>
+                        <li>Português</li>
+                        <li>Español</li>
+                        <li>हिन्दी</li>
+                        <li>Bahasa Indonesia</li>
+                        <li>Tiếng Việt</li>
+                        <li>ไทย</li>
+                        <li>简体中文</li>
+                        <li>繁體中文</li>
+                        <li>日本語</li>
+                        <li>한국어</li>
+                        <li>Filipino</li>
+                        <li>Русский</li>
+                        <li>Français</li>
+                        <li>Deutsch</li>
+                        <li>Türkçe</li>
+                    </ul>
+                </div>
+
+
+                <button class="sidebar-toggler" id="sidebarToggler">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+                        <path d="M9 14v1"></path>
+                        <path d="M9 19v2"></path>
+                        <path d="M9 3v2"></path>
+                        <path d="M9 9v1"></path>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <ul class="sidebar-nav">
+            <li class="mt-5 sidebar-nav-item">
+                <a href="L.html" class="sidebar-nav-link">
+                    Stock Analysis
+                </a>
+            </li>
+
+            <li class="sidebar-nav-item">
+                <a href="c.html" class="sidebar-nav-link">
+                    Crypto Analysis
+                </a>
+            </li>
+
+            <li class="sidebar-nav-item">
+                <a href="crypto-leaderboard.html" class="sidebar-nav-link active">
+                    Crypto AI Model Leaderboard
+                </a>
+            </li>
+
+            <li class="sidebar-nav-item">
+                <a href="Pricing.html" class="sidebar-nav-link">
+                    Pricing
+                </a>
+            </li>
+
+            <li class="sidebar-nav-item">
+                <a href="stories.html" class="sidebar-nav-link">
+                    Stories
+                </a>
+            </li>
+
+            <li class="sidebar-nav-item">
+                <a href="index.html#features" class="sidebar-nav-link">
+                    Features
+                </a>
+            </li>
+
+            <li class="sidebar-nav-item">
+                <a href="index.html#howitworks" class="sidebar-nav-link">
+                    How It Works
+                </a>
+            </li>
+
+            <li class="sidebar-nav-item">
+                <a href="index.html#testimonial" class="sidebar-nav-link">
+                    Testimonials
+                </a>
+            </li>
+
+            <li class="sidebar-nav-item">
+                <a href="index.html#faq" class="sidebar-nav-link">
+                    FAQ
+                </a>
+            </li>
+
+            <li class="sidebar-nav-item">
+                    <button style=" background: none; border: none; outline: none; padding: 0;" id="darkModeToggle" aria-label="Toggle Dark Mode">
+                        <!-- Sun Icon -->
+                        <svg id="sunIcon" width="24" height="24" viewBox="0 0 24 24"
+                            fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="4"/>
+                            <line x1="12" y1="1" x2="12" y2="4" stroke="currentColor" stroke-width="2"/>
+                            <line x1="12" y1="20" x2="12" y2="23" stroke="currentColor" stroke-width="2"/>
+                            <line x1="1" y1="12" x2="4" y2="12" stroke="currentColor" stroke-width="2"/>
+                            <line x1="20" y1="12" x2="23" y2="12" stroke="currentColor" stroke-width="2"/>
+                            <line x1="4.22" y1="4.22" x2="6.34" y2="6.34" stroke="currentColor" stroke-width="2"/>
+                            <line x1="17.66" y1="17.66" x2="19.78" y2="19.78" stroke="currentColor" stroke-width="2"/>
+                            <line x1="4.22" y1="19.78" x2="6.34" y2="17.66" stroke="currentColor" stroke-width="2"/>
+                            <line x1="17.66" y1="6.34" x2="19.78" y2="4.22" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+
+                        <!-- Moon Icon -->
+                        <svg id="moonIcon" width="24" height="24" viewBox="0 0 24 24"
+                            fill="currentColor" xmlns="http://www.w3.org/2000/svg" style="display:none;">
+                            <path d="M21 12.79A9 9 0 1111.21 3a7 7 0 109.79 9.79z"/>
+                        </svg>
+                    </button>
+
+            </li>
+        </ul>
+    </nav>
+
+    
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <h1 class="hero-title">Crypto AI Model Leaderboard</h1>
+            <p class="hero-subtitle">Real-time performance rankings of AI models trading cryptocurrency. Track win rates, average returns, and trading activity.</p>
+        </section>
+        
+
+
+
+        <!-- Why Choose Section -->
+        <section class="why-section">
+            <div class="why-container">
+                <div class="feature-cards">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-graph-up"></i>
+
+
+                        </div>
+                        <span class="feature-title">TOTAL TRADES</span>
+                        <h1 class="feature-description">1.5k</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-graph-up-arrow"></i>
+                        </div>
+                        <span class="feature-title">Win Rate</span>
+                        <h1 class="feature-description" style="color: orange;">56.0%</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-people"></i>
+                        </div>
+                        <span class="feature-title">AI Models</span>
+                        <h1 class="feature-description">16</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-coin"></i>
+                        </div>
+                        <span class="feature-title">Crypto Pairs</span>
+                        <h1 class="feature-description">14</p>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+
+
+        <div class="container top-performer-card" style="margin-top:3%">
+            <div class="tp-left">
+                <div class="tp-badge">
+                    <span class="tp-crown">👑</span>
+                    <div class="tp-rank">#1</div>
+                    <img src="https://dummyimage.com/48x48/7c3aed/ffffff&text=Q" alt="Qwen" />
+                </div>
+
+                <div class="tp-info">
+                    <span class="tp-label">
+                        <i class="bi bi-trophy"></i> TOP PERFORMER
+                    </span>
+                    <h3>qwen-max</h3>
+                    <p>Qwen</p>
+                </div>
+            </div>
+
+            <div class="tp-right">
+                <div class="tp-metrics">
+                    <div class="tp-rate">72.8<span>%</span></div>
+                    <div class="tp-sub">Win Rate</div>
+                    <div class="tp-sub">103 trades</div>
+                </div>
+                <button class="tp-action">
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+
+        <div class="container">
+            <h2>All Models Performance by Timeframe</h2>
+
+            <!-- STATS -->
+            <div class="stats">
+                <div class="stat-card">
+                    <span class="hero-subtitle">1M</span>
+                    <h3 class="orange">52.9%</h3>
+                    <p class="hero-subtitle">488 trades</p>
+                </div>
+                <div class="stat-card">
+                    <span class="hero-subtitle">5M</span>
+                    <h3 class="orange">56.8%</h3>
+                    <p class="hero-subtitle">893 trades</p>
+                </div>
+                <div class="stat-card">
+                    <span class="hero-subtitle">15M</span>
+                    <h3 class="green">65.9%</h3>
+                    <p class="hero-subtitle">82 trades</p>
+                </div>
+            </div>
+
+            <!-- FILTERS -->
+            <div class="filters">
+                <div class="filter-group">
+                    <span class="hero-subtitles" style="text-align:left">PERIOD</span>
+                    <div class="buttons">
+                        <button class="filter-btn">24h</button>
+                        <button class="filter-btn">7d</button>
+                        <button class="filter-btn">30d</button>
+                        <button class="filter-btn">1y</button>
+                        <button class="filter-btn active">All Time</button>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <span class="hero-subtitles" style="text-align:left">TIMEFRAME</span>
+                    <div class="buttons">
+                        <button class="filter-btn active">All</button>
+                        <button class="filter-btn">1m</button>
+                        <button class="filter-btn">5m</button>
+                        <button class="filter-btn">15m</button>
+                        <button class="filter-btn">1h</button>
+                        <button class="filter-btn">4h</button>
+                        <button class="filter-btn">1d</button>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- TABLE -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Model Rankings</h3>
+                    <p>1,463 trades</p>
+                </div>
+
+
+
+                <!-- DESKTOP -->
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Model</th>
+                            <th>Trades</th>
+                            <th>Win Rate</th>
+                            <th>Avg Duration</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td data-label="Rank">1</td>
+                            <td data-label="Model">
+                                <div class="d-flex align-items-center gap-2">
+                                <img src="https://cryptologos.cc/logos/bitcoin-btc-logo.png" class="rounded-circle" width="50" height="50">
+                                <div>
+                                    <h6 class="mb-0">Qwen Max</h6>
+                                    <small class="hero-subtitles">BTC Strategy AI</small>
+                                </div>
+                                </div>
+                            </td>
+                            <td data-label="Trades">132</td>
+                            <td data-label="Win Rate">78%</td>
+                            <td data-label="Avg Duration">14m</td>
+                            </tr>
+
+                            <tr>
+                            <td data-label="Rank">2</td>
+                            <td data-label="Model">
+                                <div class="d-flex align-items-center gap-2">
+                                <img src="https://cryptologos.cc/logos/ethereum-eth-logo.png" class="rounded-circle" width="50" height="50">
+                                <div>
+                                    <h6 class="mb-0">DeepSeek Pro</h6>
+                                    <small class="hero-subtitles">ETH Momentum AI</small>
+                                </div>
+                                </div>
+                            </td>
+                            <td data-label="Trades">121</td>
+                            <td data-label="Win Rate">74%</td>
+                            <td data-label="Avg Duration">12m</td>
+                            </tr>
+
+                            <tr>
+                            <td data-label="Rank">3</td>
+                            <td data-label="Model">
+                                <div class="d-flex align-items-center gap-2">
+                                <img src="https://cryptologos.cc/logos/solana-sol-logo.png" class="rounded-circle" width="50" height="50">
+                                <div>
+                                    <h6 class="mb-0">Claude Quant</h6>
+                                    <small class="hero-subtitles">SOL Scalping AI</small>
+                                </div>
+                                </div>
+                            </td>
+                            <td data-label="Trades">109</td>
+                            <td data-label="Win Rate">71%</td>
+                            <td data-label="Avg Duration">10m</td>
+                            </tr>
+
+                            <tr>
+                            <td data-label="Rank">4</td>
+                            <td data-label="Model">
+                                <div class="d-flex align-items-center gap-2">
+                                <img src="https://cryptologos.cc/logos/bnb-bnb-logo.png" class="rounded-circle" width="50" height="50">
+                                <div>
+                                    <h6 class="mb-0">Gemini Alpha</h6>
+                                    <small class="hero-subtitles">BNB Trend AI</small>
+                                </div>
+                                </div>
+                            </td>
+                            <td data-label="Trades">104</td>
+                            <td data-label="Win Rate">69%</td>
+                            <td data-label="Avg Duration">13m</td>
+                            </tr>
+
+                            <tr>
+                            <td data-label="Rank">5</td>
+                            <td data-label="Model">
+                                <div class="d-flex align-items-center gap-2">
+                                <img src="https://cryptologos.cc/logos/xrp-xrp-logo.png" class="rounded-circle" width="50" height="50">
+                                <div>
+                                    <h6 class="mb-0">Llama Trade X</h6>
+                                    <small class="hero-subtitles">XRP Liquidity AI</small>
+                                </div>
+                                </div>
+                            </td>
+                            <td data-label="Trades">98</td>
+                            <td data-label="Win Rate">68%</td>
+                            <td data-label="Avg Duration">11m</td>
+                            </tr>
+
+                            <tr>
+                            <td data-label="Rank">6</td>
+                            <td data-label="Model">
+                                <div class="d-flex align-items-center gap-2">
+                                <img src="https://cryptologos.cc/logos/cardano-ada-logo.png" class="rounded-circle" width="50" height="50">
+                                <div>
+                                    <h6 class="mb-0">Nova ADA</h6>
+                                    <small class="hero-subtitles">ADA Swing AI</small>
+                                </div>
+                                </div>
+                            </td>
+                            <td data-label="Trades">112</td>
+                            <td data-label="Win Rate">72%</td>
+                            <td data-label="Avg Duration">15m</td>
+                            </tr>
+
+                            <tr>
+                            <td data-label="Rank">7</td>
+                            <td data-label="Model">
+                                <div class="d-flex align-items-center gap-2">
+                                <img src="https://cryptologos.cc/logos/dogecoin-doge-logo.png" class="rounded-circle" width="50" height="50">
+                                <div>
+                                    <h6 class="mb-0">MemePulse</h6>
+                                    <small class="hero-subtitles">DOGE Volatility AI</small>
+                                </div>
+                                </div>
+                            </td>
+                            <td data-label="Trades">119</td>
+                            <td data-label="Win Rate">73%</td>
+                            <td data-label="Avg Duration">9m</td>
+                            </tr>
+
+                            <tr>
+                            <td data-label="Rank">8</td>
+                            <td data-label="Model">
+                                <div class="d-flex align-items-center gap-2">
+                                <img src="https://cryptologos.cc/logos/polkadot-new-dot-logo.png" class="rounded-circle" width="50" height="50">
+                                <div>
+                                    <h6 class="mb-0">Orion DOT</h6>
+                                    <small class="hero-subtitles">DOT Breakout AI</small>
+                                </div>
+                                </div>
+                            </td>
+                            <td data-label="Trades">90</td>
+                            <td data-label="Win Rate">66%</td>
+                            <td data-label="Avg Duration">16m</td>
+                            </tr>
+
+                            <tr>
+                            <td data-label="Rank">9</td>
+                            <td data-label="Model">
+                                <div class="d-flex align-items-center gap-2">
+                                <img src="https://cryptologos.cc/logos/avalanche-avax-logo.png" class="rounded-circle" width="50" height="50">
+                                <div>
+                                    <h6 class="mb-0">Avalanche IQ</h6>
+                                    <small class="hero-subtitles">AVAX Momentum AI</small>
+                                </div>
+                                </div>
+                            </td>
+                            <td data-label="Trades">107</td>
+                            <td data-label="Win Rate">70%</td>
+                            <td data-label="Avg Duration">12m</td>
+                            </tr>
+
+                            <tr>
+                            <td data-label="Rank">10</td>
+                            <td data-label="Model">
+                                <div class="d-flex align-items-center gap-2">
+                                <img src="https://cryptologos.cc/logos/chainlink-link-logo.png" class="rounded-circle" width="50" height="50">
+                                <div>
+                                    <h6 class="mb-0">LinkVision</h6>
+                                    <small class="hero-subtitles">LINK Oracle AI</small>
+                                </div>
+                                </div>
+                            </td>
+                            <td data-label="Trades">100</td>
+                            <td data-label="Win Rate">69%</td>
+                            <td data-label="Avg Duration">14m</td>
+                            </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+        </div>
+
+
+
+
+
+
+
+ <style>
+    :root {
+      --bg-light: #f8f9fc;
+      --card-border: #e6e8f0;
+      --text-dark: #0f172a;
+      --hero-subtitles: #6b7280;
+      --cta-bg: linear-gradient(135deg, #eef2ff, #f5f3ff);
+    }
+
+
+
+
+
+    /* ===== Browse Section ===== */
+    .browse {
+      margin: 0 auto 60px;
+    }
+
+    .browse h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .crypto-list {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .crypto-card {
+      background: white;
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 16px 22px;
+      min-width: 140px;
+      text-align: center;
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+
+    .crypto-card:hover {
+      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+      transform: translateY(-2px);
+    }
+
+    .crypto-symbol {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .crypto-name {
+      font-size: 14px;
+      color: var(--hero-subtitles);
+    }
+
+    /* Colors */
+    .btc { color: #f7931a; }
+    .eth { color: #3c3c3d; }
+    .sol { color: #8b5cf6; }
+    .bnb { color: #f0b90b; }
+    .xrp { color: #3b82f6; }
+    .doge { color: #f4b728; }
+    .ada { color: #2563eb; }
+
+    /* ===== CTA Section ===== */
+    .cta-wrapper {
+   
+      margin: 0 auto;
+    }
+
+    .cta {
+      background:rgb(220, 246, 255);
+      border-radius: 24px;
+      padding: 60px 24px;
+      text-align: center;
+    }
+
+    .cta h1 {
+      font-size: clamp(26px, 4vw, 36px);
+      margin-bottom: 16px;
+    }
+
+    .cta p {
+      font-size: 16px;
+      color: var(--hero-subtitles);
+      max-width: 620px;
+      margin: 0 auto 32px;
+      line-height: 1.6;
+    }
+
+    .cta button {
+      background: black;
+      color: white;
+      border: none;
+      padding: 14px 26px;
+      font-size: 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cta button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    /* ===== Mobile Adjustments ===== */
+    @media (max-width: 600px) {
+      body {
+        padding: 16px;
+      }
+
+      .crypto-card {
+        flex: 1 1 45%;
+      }
+    }
+  </style>
+
+  <!-- Browse by Crypto -->
+  <section class="container browse mt-5">
+    <h3>Browse by Cryptocurrency</h3>
+
+    <div class="crypto-list">
+      <div class="crypto-card">
+        <div class="crypto-symbol btc">BTC</div>
+        <div class="crypto-name">Bitcoin</div>
+      </div>
+
+      <div class="crypto-card">
+        <div class="crypto-symbol eth">ETH</div>
+        <div class="crypto-name">Ethereum</div>
+      </div>
+
+      <div class="crypto-card">
+        <div class="crypto-symbol sol">SOL</div>
+        <div class="crypto-name">Solana</div>
+      </div>
+
+      <div class="crypto-card">
+        <div class="crypto-symbol bnb">BNB</div>
+        <div class="crypto-name">BNB</div>
+      </div>
+
+      <div class="crypto-card">
+        <div class="crypto-symbol xrp">XRP</div>
+        <div class="crypto-name">Ripple</div>
+      </div>
+
+      <div class="crypto-card">
+        <div class="crypto-symbol doge">DOGE</div>
+        <div class="crypto-name">Dogecoin</div>
+      </div>
+
+      <div class="crypto-card">
+        <div class="crypto-symbol ada">ADA</div>
+        <div class="crypto-name">Cardano</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="container cta-wrapper">
+    <div class="cta">
+      <h1 class="hero-title">Ready to See Crypto AI Analysis in Action?</h1>
+      <p>
+        Watch these AI models analyze cryptocurrency markets in real-time.
+        Get instant insights and trading signals powered by advanced AI.
+      </p>
+
+      <button>
+        ▶ Start Crypto Live Analysis
+      </button>
+    </div>
+  </section>
+
+
+
+
+
+
+
+        <!-- Footer Section -->
+        <section class="footer-section">
+            <div class="why-container">
+                <div class="footer-cards">
+                    <div class="footer-card">
+                        <h3 class="footer-title">GoldBloom</h3>
+                        <p class="footer-description">Advanced multi-agent stock analysis platform that enables AI agents to collaborate and discuss market insights in real-time for better trading decisions.</p>
+                        <br>
+                        <p class="footer-description">All systems operational</p>
+                        
+                        <!-- Discord Icon in Grey -->
+                        <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="30" height="30" viewBox="0 0 50 50" fill="#808080">
+                            <path d="M 41.625 10.769531 C 37.644531 7.566406 31.347656 7.023438 31.078125 7.003906 C 30.660156 6.96875 30.261719 7.203125 30.089844 7.589844 C 30.074219 7.613281 29.9375 7.929688 29.785156 8.421875 C 32.417969 8.867188 35.652344 9.761719 38.578125 11.578125 C 39.046875 11.867188 39.191406 12.484375 38.902344 12.953125 C 38.710938 13.261719 38.386719 13.429688 38.050781 13.429688 C 37.871094 13.429688 37.6875 13.378906 37.523438 13.277344 C 32.492188 10.15625 26.210938 10 25 10 C 23.789063 10 17.503906 10.15625 12.476563 13.277344 C 12.007813 13.570313 11.390625 13.425781 11.101563 12.957031 C 10.808594 12.484375 10.953125 11.871094 11.421875 11.578125 C 14.347656 9.765625 17.582031 8.867188 20.214844 8.425781 C 20.0625 7.929688 19.925781 7.617188 19.914063 7.589844 C 19.738281 7.203125 19.34375 6.960938 18.921875 7.003906 C 18.652344 7.023438 12.355469 7.566406 8.320313 10.8125 C 6.214844 12.761719 2 24.152344 2 34 C 2 34.175781 2.046875 34.34375 2.132813 34.496094 C 5.039063 39.605469 12.972656 40.941406 14.78125 41 C 14.789063 41 14.800781 41 14.8125 41 C 15.132813 41 15.433594 40.847656 15.621094 40.589844 L 17.449219 38.074219 C 12.515625 36.800781 9.996094 34.636719 9.851563 34.507813 C 9.4375 34.144531 9.398438 33.511719 9.765625 33.097656 C 10.128906 32.683594 10.761719 32.644531 11.175781 33.007813 C 11.234375 33.0625 15.875 37 25 37 C 34.140625 37 38.78125 33.046875 38.828125 33.007813 C 39.242188 32.648438 39.871094 32.683594 40.238281 33.101563 C 40.601563 33.515625 40.5625 34.144531 40.148438 34.507813 C 40.003906 34.636719 37.484375 36.800781 32.550781 38.074219 L 34.378906 40.589844 C 34.566406 40.847656 34.867188 41 35.1875 41 C 35.199219 41 35.210938 41 35.21875 41 C 37.027344 40.941406 44.960938 39.605469 47.867188 34.496094 C 47.953125 34.34375 48 34.175781 48 34 C 48 24.152344 43.785156 12.761719 41.625 10.769531 Z M 18.5 30 C 16.566406 30 15 28.210938 15 26 C 15 23.789063 16.566406 22 18.5 22 C 20.433594 22 22 23.789063 22 26 C 22 28.210938 20.433594 30 18.5 30 Z M 31.5 30 C 29.566406 30 28 28.210938 28 26 C 28 23.789063 29.566406 22 31.5 22 C 33.433594 22 35 23.789063 35 26 C 35 28.210938 33.433594 30 31.5 30 Z"></path>
+                        </svg>
+
+                        <!-- X Icon in Grey -->
+                        <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="30" height="30" viewBox="0 0 50 50" fill="#808080">
+                            <path d="M 6.9199219 6 L 21.136719 26.726562 L 6.2285156 44 L 9.40625 44 L 22.544922 28.777344 L 32.986328 44 L 43 44 L 28.123047 22.3125 L 42.203125 6 L 39.027344 6 L 26.716797 20.261719 L 16.933594 6 L 6.9199219 6 z"></path>
+                        </svg>
+                    </div>
+                    
+                    <div class="footer-card">
+                        <h3 class="footer-title">Platform</h3>
+                        <ul class="footer-description" style="list-style: none; padding: 0; margin: 0;">
+                            <li>Live Trading Stream</li>
+                            <li>Pricing</li>
+                            <li>Stories</li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-card">
+                        <h3 class="footer-title">Legal</h3>
+                        <ul class="footer-description" style="list-style: none; padding: 0; margin: 0;">
+                            <li>Privacy Policy</li>
+                            <li>Terms of Service</li>
+                        </ul>
+                    </div>
+                </div>
+                <hr>
+
+                <div class="footer-bottom" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+
+                    <div>
+                        © 2026 GoldBloom. All rights reserved.
+                    </div>
+
+                    <div>
+                        Contact: support@goldbloom.ai
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+    </main>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Sidebar toggle functionality
+        const sidebarTogglers = document.querySelectorAll('#sidebarToggler, #ssidebarToggler');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+        const mainContent = document.getElementById('mainContent');
+        
+        sidebarToggler.addEventListener('click', function() {
+            sidebar.classList.toggle('active');
+            sidebarOverlay.classList.toggle('active');
+            
+            if (sidebar.classList.contains('active')) {
+                sidebarToggler.innerHTML = '<i class="bi bi-x"></i>';
+            } else {
+                sidebarToggler.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-panel-left-dashed w-4 h-4 text-secondary" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 14v1"></path><path d="M9 19v2"></path><path d="M9 3v2"></path><path d="M9 9v1"></path></svg>';
+            }
+        });
+        
+        // Close sidebar when clicking overlay
+        sidebarOverlay.addEventListener('click', function() {
+            sidebar.classList.remove('active');
+            sidebarOverlay.classList.remove('active');
+            sidebarToggler.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-panel-left-dashed w-4 h-4 text-secondary" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 14v1"></path><path d="M9 19v2"></path><path d="M9 3v2"></path><path d="M9 9v1"></path></svg>';
+        });
+        
+        // Close sidebar when clicking a link (mobile)
+        const sidebarLinks = document.querySelectorAll('.sidebar-nav-link');
+        sidebarLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 768) {
+                    sidebar.classList.remove('active');
+                    sidebarOverlay.classList.remove('active');
+                    sidebarToggler.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-panel-left-dashed w-4 h-4 text-secondary" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 14v1"></path><path d="M9 19v2"></path><path d="M9 3v2"></path><path d="M9 9v1"></path></svg>';
+                }
+            });
+        });
+        
+        // Add active class to clicked sidebar links
+        document.addEventListener('DOMContentLoaded', function() {
+            sidebarLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if (!this.classList.contains('active')) {
+                        sidebarLinks.forEach(item => item.classList.remove('active'));
+                        this.classList.add('active');
+                    }
+                });
+            });
+            
+            // Button interactions
+            const pricingButtons = document.querySelectorAll('.btn-pricing');
+            pricingButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const planName = this.closest('.pricing-card').querySelector('.plan-name').textContent;
+                    alert(`Thank you for choosing the ${planName}! This is a demo page.`);
+                });
+            });
+        });
+        
+        // Close sidebar on window resize if it's desktop
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                sidebar.classList.remove('active');
+                sidebarOverlay.classList.remove('active');
+                sidebarToggler.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-panel-left-dashed w-4 h-4 text-secondary" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 14v1"></path><path d="M9 19v2"></path><path d="M9 3v2"></path><path d="M9 9v1"></path></svg>';
+            }
+        });
+
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const sunIcon = document.getElementById('sunIcon');
+        const moonIcon = document.getElementById('moonIcon');
+
+        darkModeToggle.addEventListener('click', () => {
+            const isDark = document.body.classList.toggle('dark-mode');
+
+            sunIcon.style.display = isDark ? 'none' : 'block';
+            moonIcon.style.display = isDark ? 'block' : 'none';
+        });
+
+    </script>
+
+
+</body>
+</html>
